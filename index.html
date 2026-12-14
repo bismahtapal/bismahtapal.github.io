@@ -137,7 +137,7 @@ header.solid{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
 .filters button:hover{border-color:var(--c-pop)}
 .filters button.on{background:var(--c-pop);color:#000;border-color:var(--c-pop)}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);grid-auto-flow:dense}
-.gallery>.tile:last-child:nth-child(even){grid-column:1/-1;justify-self:center;width:calc((100% - clamp(12px,1.6vw,24px))/2)}.empty{color:var(--dim);padding:30px 0}
+.gallery>.tile.solo{grid-column:1/-1;justify-self:center;width:calc((100% - clamp(12px,1.6vw,24px))/2)}.empty{color:var(--dim);padding:30px 0}
 .tile{position:relative;aspect-ratio:4/5.35;border-radius:clamp(16px,2vw,28px);overflow:hidden;background:var(--card);border:1px solid var(--line);isolation:isolate;opacity:0;transform:translateY(60px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .tile.wide{grid-column:1/-1;aspect-ratio:16/9.63}
 .tile.in{opacity:1;transform:none}
@@ -157,7 +157,7 @@ header.solid{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
 .pb,.info{display:none!important}
 .tile video{cursor:default}
 
-@media(max-width:640px){.gallery{grid-template-columns:1fr}.tile{aspect-ratio:4/5.35}.gallery>.tile:last-child:nth-child(even){width:auto;justify-self:stretch;grid-column:auto}}
+@media(max-width:640px){.gallery{grid-template-columns:1fr}.tile{aspect-ratio:4/5.35}.gallery>.tile.solo{width:auto;justify-self:stretch;grid-column:auto}}
 .shade h3{margin:0;font-family:"Outfit",sans-serif;font-weight:900;font-size:clamp(34px,5.4vw,84px);line-height:.95;letter-spacing:-.045em;color:var(--c-main);text-transform:uppercase}
 .shade .cl{font-family:"Outfit",sans-serif;font-size:clamp(11px,1vw,15px);font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--c-sub)}
 .shade .k{display:block;font-family:"Outfit",sans-serif;font-size:clamp(11px,1vw,15px);text-transform:uppercase;letter-spacing:.2em;color:var(--c-sub);font-weight:800;margin-bottom:.2em}
@@ -724,6 +724,7 @@ function render(){
   fEl.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.c;render();});
   const list=items.filter(it=>cur==="ALL"||it.cat===cur);
   g.innerHTML=list.length?list.map(tile).join(""):'<p class="empty">Coming soon.</p>';
+  {const nw=[...g.querySelectorAll(".tile:not(.wide)")];if(nw.length%2)nw[nw.length-1].classList.add("solo");}
   g.querySelectorAll(".tile").forEach((t,k)=>{
     t.style.transitionDelay=(k*.08)+"s";io.observe(t);
     const v=t.querySelector("video");
