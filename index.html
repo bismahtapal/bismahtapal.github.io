@@ -562,10 +562,14 @@ body.go .nsc .flash i{animation-play-state:running}
 @media (max-width:700px),(max-aspect-ratio:103/100){.cform{border-radius:22px;padding:28px 18px}}
 
 /* contact: pink accents */
-.cform{background:linear-gradient(135deg,var(--lil) 0%,#e2a6e0 55%,var(--c-pop) 100%);border:3px solid var(--c-pop);box-shadow:0 0 0 8px rgba(255,156,207,.18),0 20px 60px rgba(255,156,207,.25)}
+.cform{border:3px solid var(--c-pop);box-shadow:0 0 0 8px rgba(255,156,207,.18),0 20px 60px rgba(255,156,207,.25)}
 .cform .btn2{background:#000;color:var(--c-pop)}
 .cform .btn2:hover{box-shadow:0 8px 30px rgba(0,0,0,.3)}
 .cform input:focus,.cform textarea:focus{border-color:var(--c-pop);box-shadow:0 0 0 3px rgba(255,156,207,.6)}
+
+.cform input,.cform textarea{background:var(--c-pop);border:1.5px solid rgba(0,0,0,.25)}
+.cform input:focus,.cform textarea:focus{background:#ffb3da;border-color:#000;box-shadow:0 0 0 3px rgba(0,0,0,.15)}
+.cform ::placeholder{color:rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
