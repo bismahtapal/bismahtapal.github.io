@@ -548,28 +548,20 @@ body.go .nsc .flash i{animation-play-state:running}
 .btn:hover,.ghost:hover,.btn2:hover{box-shadow:none!important}
 .h2.script{text-shadow:none!important}
 
-/* contact: centred, inverted lilac box */
-.cform{background:var(--lil);color:#000;border-radius:36px;padding:clamp(28px,5vw,72px);margin:10px auto 54px;text-align:center;box-sizing:border-box}
-.cform .h2.epic,.cform h3{color:#000;text-shadow:none}
+
+/* contact: the site's palette, reversed */
+.cform{background:var(--lil);border-radius:36px;padding:clamp(28px,5vw,72px);margin:10px auto 54px;text-align:center;box-sizing:border-box}
+.cform .h2.epic{color:#000;text-shadow:none}
 .cform label{color:#000}
-.cform input,.cform textarea{color:#000;background:rgba(255,255,255,.28);border:1.5px solid rgba(0,0,0,.35);text-align:center;box-sizing:border-box}
-.cform input:focus,.cform textarea:focus{border-color:#000;background:rgba(255,255,255,.45)}
-.cform ::placeholder{color:rgba(0,0,0,.45)}
+.cform .lb{display:inline-block;background:var(--c-pop);color:#000;border-radius:99px;padding:7px 16px 6px;font-size:13px;letter-spacing:.18em}
+.cform input,.cform textarea{background:#000;color:var(--lil);border:1px solid #000;text-align:center;box-sizing:border-box}
+.cform input:focus,.cform textarea:focus{border-color:var(--c-pop);box-shadow:0 0 0 3px var(--c-pop)}
+.cform ::placeholder{color:var(--dim)}
 .cform .cact{justify-content:center;flex-direction:column}
 .cform .btn2{background:#000;color:var(--lil)}
-.cform .btn2:hover{box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.cform .btn2:hover{background:var(--c-pop);color:#000;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 .cform .cnote{color:#000}.cform .cnote.err{color:#8a0030}
-@media (max-width:700px),(max-aspect-ratio:103/100){.cform{border-radius:22px;padding:28px 18px}}
-
-/* contact: pink accents */
-.cform{border:3px solid var(--c-pop);box-shadow:0 0 0 8px rgba(255,156,207,.18),0 20px 60px rgba(255,156,207,.25)}
-.cform .btn2{background:#000;color:var(--c-pop)}
-.cform .btn2:hover{box-shadow:0 8px 30px rgba(0,0,0,.3)}
-.cform input:focus,.cform textarea:focus{border-color:var(--c-pop);box-shadow:0 0 0 3px rgba(255,156,207,.6)}
-
-.cform input,.cform textarea{background:var(--c-pop);border:1.5px solid rgba(0,0,0,.25)}
-.cform input:focus,.cform textarea:focus{background:#ffb3da;border-color:#000;box-shadow:0 0 0 3px rgba(0,0,0,.15)}
-.cform ::placeholder{color:rgba(0,0,0,.5)}
+@media (max-width:700px),(max-aspect-ratio:103/100){.cform{border-radius:22px;padding:28px 18px}.cform .lb{font-size:10.5px;padding:5px 12px 4px}}
 </style>
 </head>
 <body>
@@ -631,9 +623,9 @@ body.go .nsc .flash i{animation-play-state:running}
 <footer id="contact">
 <form class="cform" id="cform" novalidate>
     <h2 class="h2 epic">Say hello</h2>
-    <div class="row2"><label>Name<input name="name" type="text" autocomplete="name" required placeholder="Your name"></label>
-    <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@email.com"></label></div>
-    <label>Message<textarea name="msg" rows="5" required placeholder="Tell me about your project"></textarea></label>
+    <div class="row2"><label><span class="lb">Name</span><input name="name" type="text" autocomplete="name" required placeholder="Your name"></label>
+    <label><span class="lb">Email</span><input name="email" type="email" autocomplete="email" required placeholder="you@email.com"></label></div>
+    <label><span class="lb">Message</span><textarea name="msg" rows="5" required placeholder="Tell me about your project"></textarea></label>
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
     <div class="cact"><button type="submit" class="btn2">Send message <span aria-hidden="true">&#8599;</span></button><span class="cnote" id="cnote" role="status"></span></div>
   </form>
