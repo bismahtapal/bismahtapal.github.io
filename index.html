@@ -547,6 +547,19 @@ body.go .nsc .flash i{animation-play-state:running}
 .hero h1 .name{text-shadow:none!important;filter:none!important}
 .btn:hover,.ghost:hover,.btn2:hover{box-shadow:none!important}
 .h2.script{text-shadow:none!important}
+
+/* contact: centred, inverted lilac box */
+.cform{background:var(--lil);color:#000;border-radius:36px;padding:clamp(28px,5vw,72px);margin:10px auto 54px;text-align:center;box-sizing:border-box}
+.cform .h2.epic,.cform h3{color:#000;text-shadow:none}
+.cform label{color:#000}
+.cform input,.cform textarea{color:#000;background:rgba(255,255,255,.28);border:1.5px solid rgba(0,0,0,.35);text-align:center;box-sizing:border-box}
+.cform input:focus,.cform textarea:focus{border-color:#000;background:rgba(255,255,255,.45)}
+.cform ::placeholder{color:rgba(0,0,0,.45)}
+.cform .cact{justify-content:center;flex-direction:column}
+.cform .btn2{background:#000;color:var(--lil)}
+.cform .btn2:hover{box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.cform .cnote{color:#000}.cform .cnote.err{color:#8a0030}
+@media (max-width:700px),(max-aspect-ratio:103/100){.cform{border-radius:22px;padding:28px 18px}}
 </style>
 </head>
 <body>
